@@ -385,7 +385,7 @@
       </div>
     </section>
 <script>
-(function(){var d=document.getElementById('vid-reserva');if(!d)return;d.addEventListener('toggle',function(){var f=d.querySelector('iframe');if(d.open&&f&&!f.src)f.src=f.dataset.src;var b=d.querySelector('.vid-btn');b.textContent=d.open?'▲ Ocultar video tutorial':'▶ Ver video tutorial';});})();
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.vid-det').forEach(function(d){var b=d.querySelector('.vid-btn');var t0=b.textContent.replace(/^▶ /,'');d.addEventListener('toggle',function(){var f=d.querySelector('iframe');if(d.open&&f&&!f.src)f.src=f.dataset.src;b.textContent=d.open?'▲ Ocultar '+t0.replace(/^Ver /,''):'▶ '+t0;});});});
 </script>
 
     <!-- Franky oculto temporalmente (display:none) -->
@@ -481,14 +481,11 @@
         <div class="pub-step"><span class="circle">8</span><span class="pt">Control de calidad</span><span class="pd">Aprobación de la publicación por parte del consultor.</span></div>
         <div class="pub-step"><span class="circle">9</span><span class="pt">Publicación final</span><span class="pd">Alta en el portal de Habi con su respectivo NID en el Portal de Brokers Tuhabi.</span></div>
       </div>
-    </section>
-
-    <section class="ruta" id="video-pulppo">
-      <h2 class="ruta-title">🎥 Carga de documentos de propiedades en Pulppo</h2>
-      <p class="ruta-sub">Aquí te dejamos el video de cómo y en dónde subir los documentos de tu propiedad desde Pulppo.</p>
-      <div style="position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)">
-        <iframe src="https://drive.google.com/file/d/1Ks9HJ8QFoQG25bOfzY38fpvsKQX8Rb1d/preview" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="autoplay" allowfullscreen></iframe>
-      </div>
+      <details class="vid-det" id="video-pulppo" style="margin-top:22px">
+        <summary><span class="vid-btn">▶ Ver tutorial para subir documentación</span></summary>
+        <p>Aquí te dejamos el video de cómo y en dónde subir los documentos de tu propiedad desde Pulppo.</p>
+        <div class="vid-frame"><iframe data-src="https://drive.google.com/file/d/1Ks9HJ8QFoQG25bOfzY38fpvsKQX8Rb1d/preview" allow="autoplay" allowfullscreen></iframe></div>
+      </details>
     </section>
 
 
