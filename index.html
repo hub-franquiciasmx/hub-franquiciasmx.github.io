@@ -226,6 +226,9 @@
   .xmas-lights i:nth-child(4n+3){background:#4de08a;box-shadow:0 0 12px 3px rgba(77,224,138,.75);animation-delay:1.2s}
   .xmas-lights i:nth-child(4n){background:#5cc8ff;box-shadow:0 0 12px 3px rgba(92,200,255,.75);animation-delay:1.8s}
   @keyframes xmas-blink{0%,100%{opacity:1}50%{opacity:.35}}
+  .logo-wrap{position:relative;display:block;width:fit-content;max-width:min(92%,560px);line-height:0}
+  .logo-wrap .hero-logo{max-width:100%}
+  .xmas-hat{position:absolute;width:14%;left:86.5%;top:-11%;transform:rotate(18deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
   .xmas-greet{display:inline-block;margin:0 0 8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;letter-spacing:.03em;padding:6px 16px;border-radius:999px}
   #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
   @media(prefers-reduced-motion:reduce){.xmas-lights i{animation:none}#xmas-snow{display:none}}
@@ -322,7 +325,8 @@
       <span class="src">Fuente: <a href="https://drive.google.com/drive/folders/0AEufllMjJblRUk9PVA">Google Drive ↗</a></span>
     </div>
     <div class="logo-stage" id="logos">
-      <img class="hero-logo" src="assets/tuhabi-logo.png" alt="Tuhabi">
+      <span class="logo-wrap"><img class="hero-logo" src="assets/tuhabi-logo.png" alt="Tuhabi">
+        <svg class="xmas-hat" viewBox="0 0 100 92" aria-hidden="true"><path d="M12 70 C16 34 40 8 82 12 C70 22 74 40 90 70 Z" fill="#e5283c"/><path d="M12 70 C16 34 40 8 82 12 C78 16 76 20 75 24 C55 18 30 36 26 70 Z" fill="#ff5568" opacity=".55"/><rect x="6" y="64" width="90" height="22" rx="11" fill="#fff"/><circle cx="84" cy="12" r="11" fill="#fff"/></svg></span>
     </div>
     <div class="eyebrow">Hub Franquicias MX</div>
     <h1>Todo el material de Franquicias en un solo lugar</h1>
