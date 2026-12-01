@@ -243,6 +243,38 @@
   .xmas-greet{display:inline-block;margin:0 0 8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;letter-spacing:.03em;padding:6px 16px;border-radius:999px}
   #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
   @media(prefers-reduced-motion:reduce){.xmas-lights i{animation:none}#xmas-snow{display:none}}
+  /* Accesos rápidos, herramientas y ajustes de usabilidad */
+  .qnav{position:sticky;top:0;z-index:45;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:0 -4px 14px;background:rgba(26,15,48,.92);backdrop-filter:blur(8px);scrollbar-width:none}
+  .qnav::-webkit-scrollbar{display:none}
+  .qnav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;white-space:nowrap}
+  .qnav a:hover{background:#fff;color:var(--purple-dark)}
+  .tool-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:6px}
+  .tool-tile{display:flex;flex-direction:column;gap:4px;background:#fff;color:var(--text);border-radius:20px;padding:14px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .15s}
+  .tool-tile:hover{transform:translateY(-3px)}
+  .tt-img{display:flex;align-items:center;justify-content:center;height:96px;border-radius:14px;overflow:hidden;margin-bottom:8px}
+  .tt-img img{width:100%;height:100%;object-fit:contain}
+  .tt-t{font-weight:700;font-size:16px;color:var(--purple-dark)}
+  .tt-s{font-size:13px;color:var(--muted)}
+  .tt-go{margin-top:8px;align-self:flex-start;background:var(--purple);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:7px 14px}
+  .tool-det{background:rgba(255,255,255,.08);border-radius:16px;margin:0 0 10px;overflow:hidden}
+  .tool-det>summary{cursor:pointer;list-style:none;color:#fff;font-weight:700;font-size:15px;padding:14px 18px;position:relative}
+  .tool-det>summary::-webkit-details-marker{display:none}
+  .tool-det>summary::after{content:"Ver más ▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;background:var(--purple);border-radius:999px;padding:5px 12px}
+  .tool-det[open]>summary::after{content:"Ver menos ▴"}
+  .tool-det .franky-banner{margin:0 10px 12px}
+  #herramientas{margin-top:14px}
+  .totop{position:fixed;left:18px;bottom:22px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--purple-dark);font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);display:none}
+  .totop.on{display:block}
+  .snow-toggle{position:fixed;left:70px;bottom:22px;z-index:61;height:44px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:var(--purple-dark);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  @media(max-width:700px){
+    #xmas-snow{display:none}
+    .team-item summary{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:0;padding:12px 76px 12px 14px;align-items:center}
+    .team-thumb{grid-row:1 / span 2}
+    .team-name{font-size:15px;line-height:1.2}
+    .team-role{font-size:12px;line-height:1.25}
+    .team-item summary::after{content:"＋";padding:6px 12px;font-size:16px;right:12px}
+    .team-item[open] summary::after{content:"－"}
+  }
   /* Equipo de franquicias (desplegables) */
   .team{margin:6px 0 22px;background:#fff;border-radius:22px;padding:24px 24px 14px;box-shadow:0 14px 38px rgba(75,26,139,.3)}
   .team .ruta-title{color:var(--purple-dark)}
@@ -363,6 +395,8 @@
       <div class="finder-results" id="finder-results"></div>
     </div>
 
+    <nav class="qnav" id="qnav" aria-label="Accesos rápidos"><a href="#consultores">🤝 Equipo</a><a href="#herramientas">🧰 Herramientas</a><a href="#reserva-salas">🗓️ Reserva de salas</a><a href="#publicacion">📢 Publicación</a><a href="#cumplimiento-pld">🛡️ Cumplimiento</a><a href="#contratos-hc100">📑 Contratos</a><a href="#identidad">📁 Materiales</a></nav>
+
     <section class="ruta team" id="consultores">
       <h2 class="ruta-title">🤝 Tu equipo de franquicias</h2>
       <p class="ruta-sub">Contacta o agenda una sesión con tu consultor asignado o con el equipo de soporte en caso de que requieras apoyo.</p>
@@ -382,7 +416,7 @@
           </div>
         </div>
       </details>
-      <details class="team-item">
+      <details class="team-item" id="equipo-mauricio">
         <summary><img class="team-thumb" src="assets/consultor-mauricio-foto.jpg" alt="" style="object-position:center 15%"><span class="team-name">Mauricio Henao</span><span class="team-role">Consultor en Franquicias MX</span></summary>
         <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
           <img src="assets/consultor-mauricio-foto.jpg" alt="Mauricio Henao" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 15%">
@@ -396,7 +430,7 @@
           </div>
         </div>
       </details>
-      <details class="team-item">
+      <details class="team-item" id="equipo-david">
         <summary><img class="team-thumb" src="assets/consultor-david-foto.jpg" alt="" style="object-position:center 20%"><span class="team-name">David Sánchez Mendizabal</span><span class="team-role">Consultor en Franquicias MX</span></summary>
         <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
           <div style="border-radius:14px;overflow:hidden;line-height:0"><img src="assets/consultor-david-foto.jpg" alt="David Sánchez Mendizabal" style="width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;transform:scale(1.14);transform-origin:50% 30%"></div>
@@ -411,7 +445,7 @@
           </div>
         </div>
       </details>
-      <details class="team-item">
+      <details class="team-item" id="equipo-emy">
         <summary><img class="team-thumb" src="assets/consultora-emy-foto.jpg" alt="" style="object-position:center 20%"><span class="team-name">Emy Romero</span><span class="team-role">Soporte y Control de Accesos para Franquicias</span></summary>
         <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
           <img src="assets/consultora-emy-foto.jpg" alt="Emy Romero" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 20%">
@@ -427,6 +461,94 @@
           </div>
         </div>
       </details>
+    </section>
+
+    <section class="ruta" id="herramientas">
+      <h2 class="ruta-title">🧰 Herramientas de uso diario</h2>
+      <p class="ruta-sub">Entra directo a lo que usas todos los días. Abajo encuentras la información de cada herramienta.</p>
+      <div class="tool-tiles">
+        <a class="tool-tile" href="https://broker.pulppo.com/login" target="_blank" rel="noopener"><span class="tt-img" style="background:#fff"><img src="assets/pulppo.png" alt=""></span><span class="tt-t">Pulppo</span><span class="tt-s">Tu plataforma operativa</span><span class="tt-go">Abrir ↗</span></a>
+        <a class="tool-tile" href="https://brokers.tuhabi.mx/inventario" target="_blank" rel="noopener"><span class="tt-img" style="background:#fdf0e3"><img src="assets/portal-brokers.png" alt=""></span><span class="tt-t">Portal de Brokers</span><span class="tt-s">Inventario activo de propiedades</span><span class="tt-go">Abrir ↗</span></a>
+        <a class="tool-tile" href="https://hub-franquiciasmx.github.io/calculadora-comisiones/" target="_blank" rel="noopener"><span class="tt-img" style="background:#e8f7ef"><img src="assets/calculadora-comisiones.png" alt=""></span><span class="tt-t">Calculadora de comisiones</span><span class="tt-s">Calcula tu comisión al instante</span><span class="tt-go">Abrir ↗</span></a>
+        <a class="tool-tile" href="https://habitu-ops.github.io/reservas-salas/" target="_blank" rel="noopener"><span class="tt-img" style="background:#efeafd"><img src="assets/reserva-salas.png" alt=""></span><span class="tt-t">Reserva de salas</span><span class="tt-s">Agenda tu lugar de trabajo o sala</span><span class="tt-go">Abrir ↗</span></a>
+      </div>
+      <p class="ruta-sub" style="margin:18px 0 8px">Más información de cada herramienta:</p>
+      <details class="tool-det"><summary>Accede a Pulppo 🏠</summary>
+    <div class="franky-banner pulppo-banner">
+      <div class="fb-logo"><img alt="Pulppo" src="assets/pulppo.png"></div>
+      <div class="fb-body">
+        <h3>Accede a Pulppo 🏠</h3>
+        <p>La plataforma operativa para gestionar tus propiedades, clientes y operaciones.</p>
+        <p class="fb-access">🔑 Recuerda: ingresa a Pulppo con tu <b>correo y contraseña de Google corporativo</b>.</p>
+      </div>
+      <a class="fb-cta" href="https://broker.pulppo.com/login" target="_blank" rel="noopener">Abrir Pulppo ↗</a>
+    </div>
+
+</details>
+      <details class="tool-det"><summary>Portal de Brokers Tuhabi 🏘️</summary>
+    <div class="franky-banner" style="background:linear-gradient(135deg,#b5590c,#f0902f)">
+      <div class="fb-logo"><img src="assets/portal-brokers.png" alt="Portal de Brokers Tuhabi" style="object-fit:cover;object-position:top left"></div>
+      <div class="fb-body">
+        <h3>Portal de Brokers Tuhabi 🏘️</h3>
+        <p>Consulta el inventario activo de propiedades disponibles para ofrecer a tus clientes dentro del Portal de Brokers de Tuhabi.</p>
+      </div>
+      <a class="fb-cta" href="https://brokers.tuhabi.mx/inventario" target="_blank" rel="noopener">Ver inventario ↗</a>
+    </div>
+
+</details>
+      <details class="tool-det"><summary>Calculadora de comisiones 🧮</summary>
+    <div class="franky-banner" id="calculadora" style="background:linear-gradient(135deg,#1f8a5c,#34c98a)">
+      <div class="fb-logo"><img src="assets/calculadora-comisiones.png" alt="Calculadora de comisiones Tuhabi" style="object-fit:cover;object-position:top"></div>
+      <div class="fb-body">
+        <h3>Calculadora de comisiones 🧮</h3>
+        <p>Calcula al instante la comisión de tu operación según el valor de la propiedad, el tipo de crédito y el porcentaje pactado, antes de presentarle la oferta a tu cliente.</p>
+        <p>Si captaste una propiedad y quieres saber cómo se calcula la comisión, entra a la calculadora. Recuerda que cada propiedad captada debe estar acompañada de su expediente, que incluye INE, CURP, CSF, Escrituras y Registro Público de la propiedad.</p>
+      </div>
+      <a class="fb-cta" href="https://hub-franquiciasmx.github.io/calculadora-comisiones/" target="_blank" rel="noopener">Abrir calculadora ↗</a>
+      <div style="flex:0 0 100%;margin-top:8px"><button type="button" class="pv-open" data-prev="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" data-dl="https://drive.google.com/uc?export=download&id=1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh" data-title="Documentos para captación">👁 Vista previa de documentos para captación</button></div>
+    </div>
+
+</details>
+      <details class="tool-det"><summary>HabiCredit — crédito hipotecario 🏦</summary>
+    <div class="franky-banner" id="habicredit" style="background:linear-gradient(135deg,#0f4c81,#2a86c9)">
+      <div class="fb-logo"><img src="assets/habicredit-logo.png" alt="HabiCredit" style="object-fit:contain;padding:12px"></div>
+      <div class="fb-body">
+        <h3>HabiCredit — crédito hipotecario 🏦</h3>
+        <p>El broker hipotecario de Tuhabi: gestiona el crédito de tu cliente desde el perfilamiento hasta la escrituración, con alianzas bancarias y tasas desde 9.49%. Servicio gratuito para tu cliente y comisión para ti hasta del 0.7% del crédito al momento del desembolso del crédito. Productos: el equipo de Habicredit únicamente revisa los créditos con intervención bancaria (crédito con banco).</p>
+        <p><b>Habicredit NO revisa HC100</b>, si tienes dudas, consulta con tu consultor asignado.</p>
+        <p>Contacta por llamada o correo a tu agente Habicredit asignado para dar seguimiento a tus solicitudes:</p>
+        <ul class="fb-tags">
+          <li>📞 Rubí González · 55 7499 3059 · rubigonzalez@tuhabi.mx</li>
+          <li>📞 Leonel Bernal · 55 3165 2330 · leonelbernal@tuhabi.mx</li>
+          <li>📞 Ana López · 55 6707 9777 · anaolmos@tuhabi.mx</li>
+        </ul>
+      </div>
+      <a class="fb-cta" href="https://habicredit.mx/" target="_blank" rel="noopener">Ir a HabiCredit ↗</a>
+    </div>
+
+</details>
+      <details class="tool-det"><summary>Anticipo y garantía de cumplimiento 📄</summary>
+    <div class="franky-banner" id="anticipo" style="background:linear-gradient(135deg,#4b1a8b,#6a34c9)">
+      <div class="fb-logo" style="font-size:34px">📄</div>
+      <div class="fb-body">
+        <h3>Anticipo y garantía de cumplimiento 📄</h3>
+        <p>Guía para explicarle a comprador y vendedor cómo funciona el depósito de anticipo o garantía de cumplimiento: cuánto se paga, quién lo resguarda, cuándo se reembolsa y cómo se reparten las comisiones al cierre.</p>
+      </div>
+      <a class="fb-cta" href="https://docs.google.com/document/d/19myOxMhlxdF2PBv98ddHVT89N50dnRygzYyY-KhKWNs/export?format=docx" target="_blank" rel="noopener">Descargar documento ↓</a>
+    </div>
+
+</details>
+      <details class="tool-det"><summary>Checklist del expediente del comprador ✅</summary>
+    <div class="franky-banner" style="background:linear-gradient(135deg,#1d1330,#4b1a8b)">
+      <div class="fb-logo"><img src="assets/checklist-comprador.png" alt="Checklist del expediente del comprador" style="object-fit:cover;object-position:top"></div>
+      <div class="fb-body">
+        <h3>Checklist del expediente del comprador ✅</h3>
+        <p>Después de la firma de contrato y el pago del depósito —garantía de cumplimiento o anticipo—, el broker vendedor debe entregarte el expediente completo del cliente comprador según el esquema de compra. Aquí tienes el checklist que corresponde a cada esquema.</p>
+      </div>
+      <a class="fb-cta" href="https://hub-franquiciasmx.github.io/checklist-expediente-comprador/" target="_blank" rel="noopener">Abrir checklist ↗</a>
+    </div>
+
+</details>
     </section>
 
     <section class="ruta" id="reserva-salas">
@@ -466,70 +588,6 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
       </div>
       <button class="fb-cta" type="button" data-franky>Abrir Franky ↗</button>
     </div>
-    <div class="franky-banner pulppo-banner">
-      <div class="fb-logo"><img alt="Pulppo" src="assets/pulppo.png"></div>
-      <div class="fb-body">
-        <h3>Accede a Pulppo 🏠</h3>
-        <p>La plataforma operativa para gestionar tus propiedades, clientes y operaciones.</p>
-        <p class="fb-access">🔑 Recuerda: ingresa a Pulppo con tu <b>correo y contraseña de Google corporativo</b>.</p>
-      </div>
-      <a class="fb-cta" href="https://broker.pulppo.com/login" target="_blank" rel="noopener">Abrir Pulppo ↗</a>
-    </div>
-
-    <div class="franky-banner" id="calculadora" style="background:linear-gradient(135deg,#1f8a5c,#34c98a)">
-      <div class="fb-logo"><img src="assets/calculadora-comisiones.png" alt="Calculadora de comisiones Tuhabi" style="object-fit:cover;object-position:top"></div>
-      <div class="fb-body">
-        <h3>Calculadora de comisiones 🧮</h3>
-        <p>Calcula al instante la comisión de tu operación según el valor de la propiedad, el tipo de crédito y el porcentaje pactado, antes de presentarle la oferta a tu cliente.</p>
-        <p>Si captaste una propiedad y quieres saber cómo se calcula la comisión, entra a la calculadora. Recuerda que cada propiedad captada debe estar acompañada de su expediente, que incluye INE, CURP, CSF, Escrituras y Registro Público de la propiedad.</p>
-      </div>
-      <a class="fb-cta" href="https://hub-franquiciasmx.github.io/calculadora-comisiones/" target="_blank" rel="noopener">Abrir calculadora ↗</a>
-      <div style="flex:0 0 100%;margin-top:8px"><button type="button" class="pv-open" data-prev="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" data-dl="https://drive.google.com/uc?export=download&id=1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh" data-title="Documentos para captación">👁 Vista previa de documentos para captación</button></div>
-    </div>
-
-    <div class="franky-banner" style="background:linear-gradient(135deg,#b5590c,#f0902f)">
-      <div class="fb-logo"><img src="assets/portal-brokers.png" alt="Portal de Brokers Tuhabi" style="object-fit:cover;object-position:top left"></div>
-      <div class="fb-body">
-        <h3>Portal de Brokers Tuhabi 🏘️</h3>
-        <p>Consulta el inventario activo de propiedades disponibles para ofrecer a tus clientes dentro del Portal de Brokers de Tuhabi.</p>
-      </div>
-      <a class="fb-cta" href="https://brokers.tuhabi.mx/inventario" target="_blank" rel="noopener">Ver inventario ↗</a>
-    </div>
-
-    <div class="franky-banner" style="background:linear-gradient(135deg,#0f4c81,#2a86c9)">
-      <div class="fb-logo"><img src="assets/habicredit-logo.png" alt="HabiCredit" style="object-fit:contain;padding:12px"></div>
-      <div class="fb-body">
-        <h3>HabiCredit — crédito hipotecario 🏦</h3>
-        <p>El broker hipotecario de Tuhabi: gestiona el crédito de tu cliente desde el perfilamiento hasta la escrituración, con alianzas bancarias y tasas desde 9.49%. Servicio gratuito para tu cliente y comisión para ti hasta del 0.7% del crédito al momento del desembolso del crédito. Productos: el equipo de Habicredit únicamente revisa los créditos con intervención bancaria (crédito con banco).</p>
-        <p><b>Habicredit NO revisa HC100</b>, si tienes dudas, consulta con tu consultor asignado.</p>
-        <p>Contacta por llamada o correo a tu agente Habicredit asignado para dar seguimiento a tus solicitudes:</p>
-        <ul class="fb-tags">
-          <li>📞 Rubí González · 55 7499 3059 · rubigonzalez@tuhabi.mx</li>
-          <li>📞 Leonel Bernal · 55 3165 2330 · leonelbernal@tuhabi.mx</li>
-          <li>📞 Ana López · 55 6707 9777 · anaolmos@tuhabi.mx</li>
-        </ul>
-      </div>
-      <a class="fb-cta" href="https://habicredit.mx/" target="_blank" rel="noopener">Ir a HabiCredit ↗</a>
-    </div>
-
-    <div class="franky-banner" id="anticipo" style="background:linear-gradient(135deg,#4b1a8b,#6a34c9)">
-      <div class="fb-logo" style="font-size:34px">📄</div>
-      <div class="fb-body">
-        <h3>Anticipo y garantía de cumplimiento 📄</h3>
-        <p>Guía para explicarle a comprador y vendedor cómo funciona el depósito de anticipo o garantía de cumplimiento: cuánto se paga, quién lo resguarda, cuándo se reembolsa y cómo se reparten las comisiones al cierre.</p>
-      </div>
-      <a class="fb-cta" href="https://docs.google.com/document/d/19myOxMhlxdF2PBv98ddHVT89N50dnRygzYyY-KhKWNs/export?format=docx" target="_blank" rel="noopener">Descargar documento ↓</a>
-    </div>
-
-    <div class="franky-banner" style="background:linear-gradient(135deg,#1d1330,#4b1a8b)">
-      <div class="fb-logo"><img src="assets/checklist-comprador.png" alt="Checklist del expediente del comprador" style="object-fit:cover;object-position:top"></div>
-      <div class="fb-body">
-        <h3>Checklist del expediente del comprador ✅</h3>
-        <p>Después de la firma de contrato y el pago del depósito —garantía de cumplimiento o anticipo—, el broker vendedor debe entregarte el expediente completo del cliente comprador según el esquema de compra. Aquí tienes el checklist que corresponde a cada esquema.</p>
-      </div>
-      <a class="fb-cta" href="https://hub-franquiciasmx.github.io/checklist-expediente-comprador/" target="_blank" rel="noopener">Abrir checklist ↗</a>
-    </div>
-
     <section class="ruta" id="publicacion">
       <h2 class="ruta-title">📢 Publicación de propiedades</h2>
       <p class="ruta-sub">Vender o promocionar inmuebles a través de la red de Franquicias Tuhabi, Pulppo y Brokers Tuhabi acelera significativamente el tiempo de venta, garantizando una excelente experiencia para el cliente y generando más referidos.</p>
@@ -699,6 +757,7 @@ function card(f){
 (function(){
   const m=document.getElementById("pvModal"),fr=document.getElementById("pvFrame");
   function close(){m.classList.remove("on");fr.src="about:blank";}
+  window.openPv=function(t,d,p){document.getElementById("pvTitle").textContent=t;document.getElementById("pvDl").href=d;fr.src=p;m.classList.add("on");};
   document.addEventListener("click",e=>{
     const b=e.target.closest(".prev-btn,.pv-open");
     if(b){document.getElementById("pvTitle").textContent=b.dataset.title;document.getElementById("pvDl").href=b.dataset.dl;fr.src=b.dataset.prev;m.classList.add("on");return;}
@@ -751,28 +810,40 @@ ORDER.forEach((s,i)=>{
 
 // Buscador inteligente: palabras clave -> sección o app relacionada
 const FINDER_INDEX=[
-  {t:"Franky — soporte de Franquicias",s:"Chatbot de dudas sobre Pulppo, procesos y University",ico:"🤖",tag:"App",kw:["franky","soporte","dudas","chatbot","ayuda","preguntas"],action:()=>openFranky()},
-  {t:"Pulppo — iniciar sesión",s:"Plataforma operativa para gestionar propiedades y clientes",ico:"🏠",tag:"App",kw:["pulppo","login","iniciar sesion","plataforma","acceso"],action:()=>window.open("https://broker.pulppo.com/login","_blank","noopener")},
-  {t:"Calculadora de comisiones",s:"Calcula la comisión de tu operación",ico:"🧮",tag:"App",kw:["comision","comisiones","calculadora","porcentaje","hc100","habicredit100"],action:()=>window.open("https://hub-franquiciasmx.github.io/calculadora-comisiones/","_blank","noopener")},
-  {t:"Portal de Brokers Tuhabi",s:"Inventario de propiedades disponibles",ico:"🏘️",tag:"App",kw:["inventario","portal de brokers","propiedades disponibles","brokers tuhabi"],action:()=>window.open("https://brokers.tuhabi.mx/inventario","_blank","noopener")},
-  {t:"HabiCredit — crédito hipotecario",s:"Infonavit, Cofinavit, bancario y contactos de agentes",ico:"🏦",tag:"App",kw:["habicredit","credito","hipotecario","infonavit","cofinavit","bancario","fovissste","rubi","leonel","ana lopez"],action:()=>window.open("https://habicredit.mx/","_blank","noopener")},
-  {t:"Anticipo y garantía de cumplimiento",s:"Cómo funciona el depósito y el reparto de comisiones",ico:"📄",tag:"Sección",kw:["anticipo","garantia","cumplimiento","deposito","reembolso"],action:()=>scrollToId("anticipo")},
-  {t:"Contratos de Exclusiva / No Exclusiva y HC100",s:"Contratos inscritos ante PROFECO, con y sin HC100",ico:"📑",tag:"Sección",kw:["contrato","contratos","exclusiva","no exclusiva","exclusividad","hc100","habicredit100","profeco","adhesion","firma","vigencia","con hc100","sin hc100"],action:()=>scrollToId("contratos-hc100")},
-  {t:"Checklist del expediente del comprador",s:"App con checklist descargable por esquema de crédito",ico:"✅",tag:"App",kw:["checklist","expediente","documentos comprador","recursos propios","sic","kyc"],action:()=>window.open("https://hub-franquiciasmx.github.io/checklist-expediente-comprador/","_blank","noopener")},
-  {t:"Publicación de propiedades",s:"Flujo de 9 pasos: negociación, Pulppo, PLD, NID…",ico:"📢",tag:"Sección",kw:["publicacion","flujo","nid","pld","revision legal","control de calidad","negociacion"],action:()=>scrollToId("publicacion")},
-  {t:"Video: carga de documentos en Pulppo",s:"Cómo y dónde subir los documentos de tu propiedad",ico:"🎥",tag:"Sección",kw:["video","carga de documentos","subir documentos","tutorial pulppo"],action:()=>scrollToId("video-pulppo")},
-  {t:"Reserva de salas y lugar de trabajo App",s:"Agenda horas de oficina, lugar de trabajo o sala para clientes (CDMX)",ico:"🗓️",tag:"App",kw:["reserva","reservas","reserva de salas","salas","sala","sala de juntas","sala de reunion","oficina","horas de oficina","lugar de trabajo","agendar sala","agendar","cdmx","gdl","qro","coworking","escritorio","tutorial reserva"],action:()=>scrollToId("reserva-salas")},
-  {t:"Formatos de identidad Tuhabi",s:"Lonas, posters, firma electrónica, presentación a propietarios",ico:"⭐",tag:"Sección",kw:["brand","lonas","identidad","logotipo","poster","firma electronica","presentacion a propietarios"],action:()=>openFolder("identidad")},
+  {t:"Equipo de franquicias",s:"Consultores y soporte: contacto y videollamada",ico:"🤝",tag:"Sección",kw:["equipo","equipo de franquicias","consultor","consultores","contacto","whatsapp","correo","agendar","videollamada","agenda una videollamada","sesion","asesoria","ayuda"],action:()=>scrollToId("consultores")},
+  {t:"Marcos Martínez — Coordinador University",s:"Tu consultor durante el onboarding · agenda una videollamada",ico:"👤",tag:"Equipo",kw:["marcos","marcos martinez","coordinador","university","onboarding","videollamada","agendar"],action:()=>scrollToId("equipo-marcos")},
+  {t:"Mauricio Henao — Consultor en Franquicias",s:"Venta consultiva y experiencia inmobiliaria",ico:"👤",tag:"Equipo",kw:["mauricio","henao","mauricio henao","consultor","venta consultiva"],action:()=>scrollToId("equipo-mauricio")},
+  {t:"David Sánchez Mendizabal — Consultor en Franquicias",s:"Captación, negociación y comercialización",ico:"👤",tag:"Equipo",kw:["david","sanchez","mendizabal","david sanchez","consultor","captacion","negociacion"],action:()=>scrollToId("equipo-david")},
+  {t:"Emy Romero — Soporte y Control de Accesos",s:"Accesos a Pulppo, Google y Portal de Brokers · agenda una videollamada",ico:"🛟",tag:"Equipo",kw:["emy","romero","emy romero","soporte","accesos","control de accesos","acceso","contrasena","no puedo ingresar","cuenta de google","fallas tecnicas","videollamada","agendar"],action:()=>scrollToId("equipo-emy")},
+  {t:"Herramientas de uso diario",s:"Pulppo, Portal de Brokers, calculadora y reserva de salas",ico:"🧰",tag:"Sección",kw:["herramientas","apps","aplicaciones","accesos rapidos","herramientas de uso diario"],action:()=>scrollToId("herramientas")},
+  {t:"Pulppo — iniciar sesión",s:"Plataforma operativa para gestionar propiedades y clientes",ico:"🏠",tag:"App",kw:["pulppo","login","iniciar sesion","plataforma","acceso","correo corporativo"],action:()=>window.open("https://broker.pulppo.com/login","_blank","noopener")},
+  {t:"Portal de Brokers Tuhabi",s:"Inventario de propiedades disponibles",ico:"🏘️",tag:"App",kw:["inventario","portal de brokers","propiedades disponibles","brokers tuhabi","portal"],action:()=>window.open("https://brokers.tuhabi.mx/inventario","_blank","noopener")},
+  {t:"Calculadora de comisiones",s:"Calcula tu comisión · HC100 aplica hasta $2,500,000",ico:"🧮",tag:"App",kw:["comision","comisiones","calculadora","porcentaje","hc100","habicredit100","2,500,000","2500000","tope","precio maximo","1% adicional","captaste","expediente","ine","curp","csf","escrituras","registro publico"],action:()=>window.open("https://hub-franquiciasmx.github.io/calculadora-comisiones/","_blank","noopener")},
+  {t:"Documentos para captación",s:"Vista previa de los documentos de la propiedad (en la calculadora)",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion","documentos de captacion","expediente de captacion","propiedad captada"],action:()=>scrollToId("calculadora")},
+  {t:"Reserva de salas y lugar de trabajo App",s:"Agenda horas de oficina, lugar de trabajo o sala para clientes (CDMX)",ico:"🗓️",tag:"App",kw:["reserva","reservas","reserva de salas","salas","sala","sala de juntas","sala de reunion","oficina","horas de oficina","lugar de trabajo","agendar sala","agendar","cdmx","gdl","qro","coworking","escritorio","tutorial reserva","video tutorial"],action:()=>scrollToId("reserva-salas")},
+  {t:"HabiCredit — crédito hipotecario",s:"Comisión hasta 0.7% · crédito bancario · HabiCredit NO revisa HC100",ico:"🏦",tag:"Herramienta",kw:["habicredit","credito","hipotecario","bancario","banco","fovissste","rubi","leonel","ana lopez","agente habicredit","0.7","desembolso","no revisa hc100","tasas"],action:()=>scrollToId("habicredit")},
+  {t:"Anticipo y garantía de cumplimiento",s:"Cómo funciona el depósito y el reparto de comisiones",ico:"📄",tag:"Herramienta",kw:["anticipo","garantia","garantia de cumplimiento","deposito","reembolso"],action:()=>scrollToId("anticipo")},
+  {t:"Checklist del expediente del comprador",s:"App con checklist descargable por esquema de crédito",ico:"✅",tag:"App",kw:["checklist","check list","expediente","documentos comprador","recursos propios","infonavit","cofinavit","sic","kyc","expediente del comprador"],action:()=>window.open("https://hub-franquiciasmx.github.io/checklist-expediente-comprador/","_blank","noopener")},
+  {t:"Publicación de propiedades",s:"Flujo de 9 pasos: negociación, Pulppo, PLD, NID…",ico:"📢",tag:"Sección",kw:["publicacion","publicar","flujo","pasos","nid","pld","revision legal","control de calidad","negociacion","portal de habi"],action:()=>scrollToId("publicacion")},
+  {t:"Tutorial: subir documentación en Pulppo",s:"Video de cómo y dónde subir los documentos de tu propiedad",ico:"🎥",tag:"Video",kw:["video","carga de documentos","subir documentos","subir documentacion","tutorial","tutorial pulppo","documentacion","expediente"],action:()=>scrollToId("video-pulppo")},
+  {t:"Cumplimiento / Prevención de lavado de dinero",s:"Video, lineamientos, Check list de carpeta UIF y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lavado de dinero","prevencion de lavado de dinero","uif","carpeta uif","check list de carpeta uif","lineamientos","ine","curp","csf","video de cumplimiento","revision de cumplimiento"],action:()=>scrollToId("cumplimiento-pld")},
+  {t:"Contratos de Exclusiva / No Exclusiva y HC100",s:"Ver contrato con HC100 y sin HC100 (inscritos ante PROFECO)",ico:"📑",tag:"Sección",kw:["contrato","contratos","exclusiva","no exclusiva","exclusividad","hc100","habicredit100","profeco","adhesion","firma","vigencia","con hc100","sin hc100","ver contrato"],action:()=>scrollToId("contratos-hc100")},
+  {t:"Formatos de identidad Tuhabi",s:"Lonas, posters, firma electrónica, presentación a propietarios",ico:"⭐",tag:"Sección",kw:["brand","lonas","identidad","logotipo","poster","posters","plantillas","firma electronica","firma de gmail","presentacion a propietarios","vista previa"],action:()=>openFolder("identidad")},
   {t:"Performance Marketing en Meta/Facebook",s:"Grabación del training y presentación de Leo Herrera",ico:"📣",tag:"Sección",kw:["performance","marketing","meta","facebook","instagram","ads","anuncios","campañas","business manager","leo herrera","andres ponte","publicidad"],action:()=>openFolder("performance")},
-  {t:"Material general / Presentaciones de capacitación",s:"Alineación operativa, ISR, DISC, ADN Tuhabi, completitud de documentos…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi"],action:()=>openFolder("capacitaciones")},
-  {t:"Cumplimiento",s:"Lineamientos, checklist de expediente y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lineamientos","lavado de dinero","checklist de expediente"],action:()=>scrollToId("cumplimiento-pld")},
-  {t:"Módulo de captación",s:"Documentos para captación, en la tarjeta de la calculadora",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion"],action:()=>scrollToId("calculadora")},
-  {t:"Consultores Franquicias",s:"Contacto de Marcos, Mauricio, David y Emy por WhatsApp o correo",ico:"🤝",tag:"Sección",kw:["consultor","consultores","contacto","whatsapp","correo","marcos martinez","mauricio henao","david sanchez","emy romero","accesos","soporte"],action:()=>scrollToId("consultores")},
+  {t:"Material general / Presentaciones de capacitación",s:"Alineación operativa, ISR, DISC, ADN Tuhabi, completitud…",ico:"🎓",tag:"Sección",kw:["material general","alineacion operativa","capacitacion","capacitaciones","training","isr","exentar isr","disc","tipos de cliente","captacion","buen comercial","adn tuhabi","speech","completitud","freddy aguilar","camilo garcia","entrevista de perfilamiento"],action:()=>openFolder("capacitaciones")},
+  {t:"Franky — soporte de Franquicias",s:"Chatbot de dudas sobre Pulppo, procesos y University",ico:"🤖",tag:"App",kw:["franky","soporte","dudas","chatbot","ayuda","preguntas"],action:()=>openFranky()},
 ];
+// Todos los archivos de materiales también se encuentran en el buscador (abren su vista previa)
+DATA.filter(x=>!(x.inline&&x.id!=="cumplimiento")).forEach(x=>{
+  const fl=[...(x.files||[])];(x.sub||[]).forEach(y=>fl.push(...y.files));
+  fl.forEach(f=>{const pv=previewUrl(f.u);if(!pv)return;
+    FINDER_INDEX.push({t:f.t,s:"Archivo · "+x.n.split(" / ")[0],ico:ICON[f.k]||"📄",tag:"Archivo",kw:[],action:()=>window.openPv(f.t,downloadUrl(f.u),pv)});});
+});
 
 function scrollToId(id,offset){
   const el=document.getElementById(id);
   if(!el) return;
+  for(let p=el.closest("details");p;p=p.parentElement&&p.parentElement.closest("details")) p.open=true;
   const y=el.getBoundingClientRect().top+window.scrollY+(offset||-20);
   window.scrollTo({top:y,behavior:"smooth"});
 }
@@ -797,7 +868,7 @@ function renderFinder(term){
   if(!matches.length){
     finderResults.innerHTML=`<div class="finder-empty">Sin resultados para “${term}”. Prueba con otra palabra clave.</div>`;
   } else {
-    finderResults.innerHTML=matches.slice(0,8).map((it,i)=>
+    finderResults.innerHTML=matches.slice(0,10).map((it,i)=>
       `<div class="finder-item" data-idx="${i}">
         <span class="fi-ico">${it.ico}</span>
         <span class="fi-txt"><span class="fi-t">${it.t}</span><span class="fi-s">${it.s}</span></span>
@@ -845,6 +916,18 @@ document.addEventListener("click",e=>{
     fl.forEach(function(f){f.d+=.012;f.y+=f.v;f.x+=Math.sin(f.d)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}x.moveTo(f.x,f.y);x.arc(f.x,f.y,f.r,0,6.283);});
     x.fill();requestAnimationFrame(tick);
   })();
+})();
+</script>
+<button class="totop" id="totop" type="button" aria-label="Volver arriba">↑</button>
+<button class="snow-toggle" id="snowT" type="button">❄️ Nieve</button>
+<script>
+(function(){
+  var t=document.getElementById('totop');
+  addEventListener('scroll',function(){t.classList.toggle('on',scrollY>900);},{passive:true});
+  t.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('.qnav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var el=document.querySelector(a.getAttribute('href'));if(!el)return;var qh=document.getElementById('qnav').offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-qh-12,behavior:'smooth'});});});
+  var c=document.getElementById('xmas-snow'),b=document.getElementById('snowT'),on=true;
+  b.addEventListener('click',function(){on=!on;c.style.display=on?'':'none';b.style.opacity=on?1:.6;});
 })();
 </script>
 </body>
