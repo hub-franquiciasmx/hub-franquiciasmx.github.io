@@ -603,8 +603,11 @@ const DATA=[
    {t:"Firma electrónica para Gmail (editable)",k:"presentation",u:"https://docs.google.com/presentation/d/1NDgF2A8kOUxE3k9Ss5_RlyQTM3-norbGldy9RW7MEsI/edit"},
    {t:"Presentación a propietarios",k:"presentation",u:"https://docs.google.com/presentation/d/1fa0OdUXx9lkzqwgN3sH0wnWZa69V8BjV05fq5NWer-c/edit"},
  ]},
- {n:"Presentaciones de capacitaciones", id:"capacitaciones", d:"Trainings y materiales formativos, organizados por tema.", files:[
+ {n:"Performance Marketing en Meta/Facebook", id:"performance", pri:true, d:"Aprende a crear y gestionar campañas de anuncios en Meta (Facebook e Instagram) desde el Business Manager: requisitos mínimos, cómo agregar un método de pago, la estructura de una campaña (campaña, conjunto de anuncios y anuncio), tipos de audiencias, ubicaciones y formatos de creativos.", files:[
    {t:"#Training virtual: Performance marketing — Andrés Ponte (grabación)",k:"video",u:"https://drive.google.com/file/d/1BqWVyRXGeLm5nHMGB2Ed9ndHgzhG6mho/view",s:"1.13 GB"},
+   {t:"Performance — Brokers, Leo Herrera 2026",k:"pdf",u:"https://drive.google.com/file/d/1g10gHJPtTUE0MgLrM0Q1sFRGcwMuy4xS/view"},
+ ]},
+ {n:"Presentaciones de capacitaciones", id:"capacitaciones", d:"Trainings y materiales formativos, organizados por tema.", files:[
  ], sub:[
    {n:"Exentar ISR", files:[
      {t:"¿Cómo exentar ISR?",k:"pdf",u:"https://drive.google.com/file/d/1I3wkFRpqK06Y1-0Kt--mDSuV-qjFIuX-/view"},
@@ -622,12 +625,6 @@ const DATA=[
    {n:"DISC (tipos de clientes)", files:[
      {t:"Tipos de cliente DISC",k:"pdf",u:"https://drive.google.com/file/d/1d_FcMp8W5lrBD9EFVnXl363oDhl56FxL/view"},
      {t:"DISC franquicias",k:"pdf",u:"https://drive.google.com/file/d/1rh6v-ekXQfeYhdWpbcI7c7NaxrhF8tzE/view"},
-   ]},
-   {n:"Habi Learn", files:[
-     {t:"Cursos Habi University",k:"presentation",u:"https://docs.google.com/presentation/d/1EqrHszS_DTDMqN7XswnCHRVF64jV0RigWz06EI_kylM/edit"},
-   ]},
-   {n:"Creación de campañas RSS", files:[
-     {t:"Performance — Brokers, Leo Herrera 2026",k:"pdf",u:"https://drive.google.com/file/d/1g10gHJPtTUE0MgLrM0Q1sFRGcwMuy4xS/view"},
    ]},
    {n:"ADN Tuhabi + speech (propósito y valores)", files:[
      {t:"ADN Tuhabi + speech (propósito y valores)",k:"pdf",u:"https://drive.google.com/file/d/16IdU1LfQxnoauyXa8zFKdfktxhu8T8ee/view"},
@@ -702,7 +699,7 @@ ADIC.forEach(a=>{
 });
 
 const root=document.getElementById("root"), toc=document.getElementById("toc");
-const ORDER=DATA.filter(s=>!s.inline).sort((a,b)=>(b.feat===true)-(a.feat===true));
+const ORDER=DATA.filter(s=>!s.inline).sort((a,b)=>(a.feat?0:a.pri?1:2)-(b.feat?0:b.pri?1:2));
 ORDER.forEach((s,i)=>{
   toc.insertAdjacentHTML("beforeend",`<a href="#${s.id}" class="${s.feat?'tocfeat':''}">${s.n} · ${countFiles(s)}</a>`);
   let inner=s.d?`<div class="desc">${s.d}</div>`:"";
@@ -735,7 +732,8 @@ const FINDER_INDEX=[
   {t:"Video: carga de documentos en Pulppo",s:"Cómo y dónde subir los documentos de tu propiedad",ico:"🎥",tag:"Sección",kw:["video","carga de documentos","subir documentos","tutorial pulppo"],action:()=>scrollToId("video-pulppo")},
   {t:"Reserva de salas y lugar de trabajo App",s:"Agenda horas de oficina, lugar de trabajo o sala para clientes (CDMX)",ico:"🗓️",tag:"App",kw:["reserva","reservas","reserva de salas","salas","sala","sala de juntas","sala de reunion","oficina","horas de oficina","lugar de trabajo","agendar sala","agendar","cdmx","gdl","qro","coworking","escritorio","tutorial reserva"],action:()=>scrollToId("reserva-salas")},
   {t:"Formatos de identidad Tuhabi",s:"Lonas, posters, firma electrónica, presentación a propietarios",ico:"⭐",tag:"Sección",kw:["brand","lonas","identidad","logotipo","poster","firma electronica","presentacion a propietarios"],action:()=>openFolder("identidad")},
-  {t:"Presentaciones de capacitaciones",s:"ISR, DISC, ADN Tuhabi, performance marketing…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi","performance marketing","habi learn"],action:()=>openFolder("capacitaciones")},
+  {t:"Performance Marketing en Meta/Facebook",s:"Grabación del training y presentación de Leo Herrera",ico:"📣",tag:"Sección",kw:["performance","marketing","meta","facebook","instagram","ads","anuncios","campañas","business manager","leo herrera","andres ponte","publicidad"],action:()=>openFolder("performance")},
+  {t:"Presentaciones de capacitaciones",s:"ISR, DISC, ADN Tuhabi, completitud de documentos…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi"],action:()=>openFolder("capacitaciones")},
   {t:"Cumplimiento",s:"Lineamientos, checklist de expediente y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lineamientos","lavado de dinero","checklist de expediente"],action:()=>scrollToId("cumplimiento-pld")},
   {t:"Módulo de captación",s:"Documentación del proceso de captación",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion"],action:()=>openFolder("captacion")},
   {t:"Consultores Franquicias",s:"Contacto de Marcos, Mauricio, David y Emy por WhatsApp o correo",ico:"🤝",tag:"Sección",kw:["consultor","consultores","contacto","whatsapp","correo","marcos martinez","mauricio henao","david sanchez","emy romero","accesos","soporte"],action:()=>scrollToId("consultores")},
