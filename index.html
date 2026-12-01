@@ -263,6 +263,9 @@
   .tool-det[open]>summary::after{content:"Ver menos ▴"}
   .tool-det .franky-banner{margin:0 10px 12px}
   #herramientas{margin-top:14px}
+  .qnav .qchip{flex:none;background:#ffe45c;color:#2c1a00;border:0;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;box-shadow:none;white-space:nowrap;font-family:inherit;cursor:pointer}
+  .qnav .qchip:hover{background:#fff;transform:none}
+  .pub-note{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 16px;color:#fff;font-size:14.5px;line-height:1.5;margin:6px 0 16px}
   .totop{position:fixed;left:18px;bottom:22px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--purple-dark);font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);display:none}
   .totop.on{display:block}
   .snow-toggle{position:fixed;left:70px;bottom:22px;z-index:61;height:44px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:var(--purple-dark);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -395,7 +398,7 @@
       <div class="finder-results" id="finder-results"></div>
     </div>
 
-    <nav class="qnav" id="qnav" aria-label="Accesos rápidos"><a href="#consultores">🤝 Equipo</a><a href="#herramientas">🧰 Herramientas</a><a href="#reserva-salas">🗓️ Reserva de salas</a><a href="#publicacion">📢 Publicación</a><a href="#cumplimiento-pld">🛡️ Cumplimiento</a><a href="#contratos-hc100">📑 Contratos</a><a href="#identidad">📁 Materiales</a></nav>
+    <nav class="qnav" id="qnav" aria-label="Accesos rápidos"><a href="#consultores">🤝 Equipo</a><a href="#herramientas">🧰 Herramientas</a><a href="#reserva-salas">🗓️ Reserva de salas</a><a href="#publicacion">📢 Publicación</a><button type="button" class="pv-open qchip" data-prev="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" data-dl="https://drive.google.com/uc?export=download&id=1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh" data-title="Documentos para captación">📥 Documentos de captación</button><a href="#cumplimiento-pld">🛡️ Cumplimiento</a><a href="#contratos-hc100">📑 Contratos</a><a href="#identidad">📁 Materiales</a></nav>
 
     <section class="ruta team" id="consultores">
       <h2 class="ruta-title">🤝 Tu equipo de franquicias</h2>
@@ -603,7 +606,9 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         <div class="pub-step"><span class="circle">8</span><span class="pt">Control de calidad</span><span class="pd">Aprobación de la publicación por parte del consultor.</span></div>
         <div class="pub-step"><span class="circle">9</span><span class="pt">Publicación final</span><span class="pd">Alta en el portal de Habi con su respectivo NID en el Portal de Brokers Tuhabi.</span></div>
       </div>
-      <details class="vid-det" id="video-pulppo" style="margin-top:22px">
+      <p class="pub-note">📋 <b>El expediente básico para publicar es:</b> INE, CURP, CSF, Escrituras completas y Registro Público de la propiedad.</p>
+      <div style="margin:0 0 14px"><button type="button" class="pv-open" data-prev="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" data-dl="https://drive.google.com/uc?export=download&id=1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh" data-title="Documentos para captación">👁 Ver presentación de documentos para captación</button></div>
+      <details class="vid-det" id="video-pulppo" style="margin-top:8px">
         <summary><span class="vid-btn">▶ Ver tutorial para subir documentación</span></summary>
         <p>Aquí te dejamos el video de cómo y en dónde subir los documentos de tu propiedad desde Pulppo.</p>
         <div class="vid-frame"><iframe data-src="https://drive.google.com/file/d/1Ks9HJ8QFoQG25bOfzY38fpvsKQX8Rb1d/preview" allow="autoplay" allowfullscreen></iframe></div>
