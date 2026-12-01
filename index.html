@@ -148,6 +148,14 @@
   .sub-folder>.sf-name{font-weight:700;color:var(--purple-dark);margin:16px 0 10px;font-size:15px}
 
   /* Sección destacada */
+  .folder.perf{color:#fff;background:linear-gradient(135deg,#0b3d91 0%,#1877f2 55%,#4aa3ff 100%);border:3px solid #9cc7ff;box-shadow:0 14px 38px rgba(24,119,242,.35)}
+  .folder.perf>summary{padding:26px 24px}
+  .folder.perf>summary:hover{background:rgba(255,255,255,.08)}
+  .folder.perf .fname{font-size:24px;color:#fff}
+  .folder.perf .desc{color:#fff}
+  .folder.perf .count{color:#fff;background:rgba(255,255,255,.22)}
+  .folder.perf .arrow{color:rgba(255,255,255,.9)}
+  .folder.perf .dot{width:15px;height:15px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.28)}
   .folder.featured{color:#fff;background:linear-gradient(135deg,#4b1a8b 0%,#7f2df6 100%);
     border:none;box-shadow:0 0 0 3px var(--lavender-light),0 20px 52px rgba(104,37,205,.34)}
   .folder.featured>summary{padding:26px 24px}
@@ -608,7 +616,7 @@ const DATA=[
    {t:"Firma electrónica para Gmail (editable)",k:"presentation",u:"https://docs.google.com/presentation/d/1NDgF2A8kOUxE3k9Ss5_RlyQTM3-norbGldy9RW7MEsI/edit"},
    {t:"Presentación a propietarios",k:"presentation",u:"https://docs.google.com/presentation/d/1fa0OdUXx9lkzqwgN3sH0wnWZa69V8BjV05fq5NWer-c/edit"},
  ]},
- {n:"Performance Marketing en Meta/Facebook", id:"performance", pri:true, d:"Aprende a crear y gestionar campañas de anuncios en Meta (Facebook e Instagram) desde el Business Manager: requisitos mínimos, cómo agregar un método de pago, la estructura de una campaña (campaña, conjunto de anuncios y anuncio), tipos de audiencias, ubicaciones y formatos de creativos.", files:[
+ {n:"Performance Marketing en Meta/Facebook", id:"performance", pri:true, cls:"perf", d:"Aprende a crear y gestionar campañas de anuncios en Meta (Facebook e Instagram) desde el Business Manager: requisitos mínimos, cómo agregar un método de pago, la estructura de una campaña (campaña, conjunto de anuncios y anuncio), tipos de audiencias, ubicaciones y formatos de creativos.", files:[
    {t:"#Training virtual: Performance marketing — Andrés Ponte (grabación)",k:"video",u:"https://drive.google.com/file/d/1BqWVyRXGeLm5nHMGB2Ed9ndHgzhG6mho/view",s:"1.13 GB"},
    {t:"Performance — Brokers, Leo Herrera 2026",k:"pdf",u:"https://drive.google.com/file/d/1g10gHJPtTUE0MgLrM0Q1sFRGcwMuy4xS/view"},
  ]},
@@ -713,7 +721,7 @@ ORDER.forEach((s,i)=>{
     inner+=`<div class="sub-folder"><div class="sf-name">📁 ${sf.n} · ${sf.files.length}</div>
       <div class="grid">${sf.files.map(card).join("")}</div></div>`;
   });
-  const feat=s.feat?" featured":"";
+  const feat=(s.feat?" featured":"")+(s.cls?" "+s.cls:"");
   const badge=s.feat?`<span class="badge">★ Esencial para todos</span>`:"";
   root.insertAdjacentHTML("beforeend",
    `<details class="folder${feat}" id="${s.id}" ${(s.feat||i<3)?"open":""}>
