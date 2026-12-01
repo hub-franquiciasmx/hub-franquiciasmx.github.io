@@ -518,6 +518,25 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     </section>
 
 
+    <section class="ruta" id="cumplimiento-pld">
+      <div class="franky-banner" style="background:linear-gradient(135deg,#0b6b5c,#21b39a);margin-bottom:22px">
+        <div class="fb-logo" style="font-size:34px">🛡️</div>
+        <div class="fb-body">
+          <h3>Cumplimiento / Prevención de lavado de dinero</h3>
+          <p>El equipo de cumplimiento revisa que el cliente comprador, el cliente vendedor, los intermediarios y la propiedad en una transacción inmobiliaria sean legalmente aptos para llevarla a cabo.</p>
+          <p class="fb-access">La revisión de Cumplimiento se lleva a cabo con INE, CURP y CSF.</p>
+        </div>
+        <details class="vid-det" id="video-cumplimiento">
+          <summary><span class="vid-btn">▶ Ver video de Cumplimiento</span></summary>
+          <div class="vid-frame" style="margin-top:12px"><iframe data-src="https://drive.google.com/file/d/1Y23EvEFKghna4pyO46M7u7to7SZCqwm9/preview" allow="autoplay" allowfullscreen></iframe></div>
+        </details>
+        <div style="flex:0 0 100%;margin-top:6px">
+          <p style="margin:0 0 10px;font-weight:700;font-size:15px">📄 Documentos de cumplimiento</p>
+          <div class="grid" id="cumpl-docs"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="ruta" id="contratos-hc100">
       <div class="franky-banner" style="background:linear-gradient(135deg,#7b2a8f,#c04fb0);margin-bottom:22px">
         <div class="fb-logo" style="font-size:34px">📑</div>
@@ -619,9 +638,9 @@ const DATA=[
    {t:"Acceso a Google y Pulppo — para asesores y MB",k:"pdf",u:"https://drive.google.com/file/d/1x53ueqFEdzU49QFIpuMj4ncg37a8YMdH/view"},
    {t:"Guía de captación",k:"image",u:"https://drive.google.com/file/d/1Ji_XGiwFABdpfTpDcNABNJWN322DobUR/view"},
  ]},
- {n:"Cumplimiento", id:"cumplimiento", d:"Lineamientos, checklist de expediente y PLD (única copia canónica de cada documento).", files:[
+ {n:"Cumplimiento", id:"cumplimiento", inline:true, d:"Lineamientos, checklist de expediente y PLD (única copia canónica de cada documento).", files:[
    {t:"Lineamientos de cumplimiento Franquicias",k:"pdf",u:"https://drive.google.com/file/d/1xdgF8dCRb14YyGU6FtNytRumd7uDFcap/view"},
-   {t:"Check list expediente único de captación",k:"pdf",u:"https://drive.google.com/file/d/1-TYgl6p8HF2e0vhboFsspuoVdc-0ObC2/view"},
+   {t:"Check list de carpeta UIF",k:"pdf",u:"https://drive.google.com/file/d/1-TYgl6p8HF2e0vhboFsspuoVdc-0ObC2/view"},
    {t:"¿Qué es el PLD? (Prevención de Lavado de Dinero)",k:"pdf",u:"https://drive.google.com/file/d/1Gefu0wx58s9GYtGCdypNyhoESc9DkO3K/view"},
  ]},
  {n:"Módulo de captación", id:"captacion", d:"Documentación del proceso de captación.", files:[
@@ -679,7 +698,7 @@ ADIC.forEach(a=>{
 });
 
 const root=document.getElementById("root"), toc=document.getElementById("toc");
-const ORDER=[...DATA].sort((a,b)=>(b.feat===true)-(a.feat===true));
+const ORDER=DATA.filter(s=>!s.inline).sort((a,b)=>(b.feat===true)-(a.feat===true));
 ORDER.forEach((s,i)=>{
   toc.insertAdjacentHTML("beforeend",`<a href="#${s.id}" class="${s.feat?'tocfeat':''}">${s.n} · ${countFiles(s)}</a>`);
   let inner=s.d?`<div class="desc">${s.d}</div>`:"";
@@ -714,7 +733,7 @@ const FINDER_INDEX=[
   {t:"Formatos de identidad Tuhabi",s:"Lonas, posters, firma electrónica, presentación a propietarios",ico:"⭐",tag:"Sección",kw:["brand","lonas","identidad","logotipo","poster","firma electronica","presentacion a propietarios"],action:()=>openFolder("identidad")},
   {t:"Presentaciones de capacitaciones",s:"ISR, DISC, ADN Tuhabi, performance marketing…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi","performance marketing","habi learn"],action:()=>openFolder("capacitaciones")},
   {t:"Manuales",s:"Alta de asesores, accesos a Google y Pulppo, guía de captación",ico:"📘",tag:"Sección",kw:["manual","manuales","alta de asesores","acceso a google","guia de captacion"],action:()=>openFolder("manuales")},
-  {t:"Cumplimiento",s:"Lineamientos, checklist de expediente y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lineamientos","lavado de dinero","checklist de expediente"],action:()=>openFolder("cumplimiento")},
+  {t:"Cumplimiento",s:"Lineamientos, checklist de expediente y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lineamientos","lavado de dinero","checklist de expediente"],action:()=>scrollToId("cumplimiento-pld")},
   {t:"Módulo de captación",s:"Documentación del proceso de captación",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion"],action:()=>openFolder("captacion")},
   {t:"Consultores Franquicias",s:"Contacto de Marcos, Mauricio, David y Emy por WhatsApp o correo",ico:"🤝",tag:"Sección",kw:["consultor","consultores","contacto","whatsapp","correo","marcos martinez","mauricio henao","david sanchez","emy romero","accesos","soporte"],action:()=>scrollToId("consultores")},
 ];
@@ -725,6 +744,7 @@ function scrollToId(id,offset){
   const y=el.getBoundingClientRect().top+window.scrollY+(offset||-20);
   window.scrollTo({top:y,behavior:"smooth"});
 }
+(function(){const c=DATA.find(x=>x.id==="cumplimiento"),g=document.getElementById("cumpl-docs");if(c&&g)g.innerHTML=c.files.map(card).join("");})();
 function openFolder(id){
   const el=document.getElementById(id);
   if(!el) return;
