@@ -184,13 +184,15 @@
   .fk-frame{flex:1;width:100%;border:0}
   .fk-note{font-size:12px;color:var(--muted);text-align:center;padding:9px 12px;background:var(--chip)}
   /* Video dentro de Reserva de salas */
-  .vid-det{flex:0 0 100%;margin-top:4px}
+  .vid-det{flex:0 0 100%;margin-top:8px}
   .vid-det summary{list-style:none;cursor:pointer;display:inline-block}
   .vid-det summary::-webkit-details-marker{display:none}
   .vid-btn{display:inline-block;background:#fff;color:var(--purple-dark);font-weight:800;font-size:15px;border-radius:999px;padding:13px 26px;box-shadow:0 8px 22px rgba(0,0,0,.35);border:2px solid #fff;transition:transform .15s,box-shadow .15s}
   .vid-det summary:hover .vid-btn{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.45);background:#ffe45c;border-color:#ffe45c}
   .vid-det p{margin:12px 0 10px}
   .vid-frame{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .vid-frame.doc{padding-top:129%;background:#222}
+  @media(min-width:720px){.vid-frame.doc{padding-top:75%}}
   .vid-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
   /* Equipo de franquicias (desplegables) */
   .team{margin:6px 0 22px;background:#fff;border-radius:22px;padding:24px 24px 14px;box-shadow:0 14px 38px rgba(75,26,139,.3)}
@@ -491,45 +493,22 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
 
     <section class="ruta" id="contratos-hc100">
-      <h2 class="ruta-title">📑 Contratos de Exclusiva / No Exclusiva y HC100</h2>
-      <p class="ruta-sub">Nuestros contratos son contratos inscritos ante PROFECO, los conceptos generales no son modificables; personalizamos vigencia, valor de la propiedad y datos de los propietarios. Es un contrato de adhesión, por lo que no es modificable y sólo tiene valor con las firmas del apoderado legal de Habi.</p>
-      <div class="tabs-contratos">
-        <div class="tabs-contratos-nav">
-          <button type="button" class="tab-contrato-btn activo" data-tab="con-hc100">Con HC100</button>
-          <button type="button" class="tab-contrato-btn" data-tab="sin-hc100">Sin HC100</button>
+      <div class="franky-banner" style="background:linear-gradient(135deg,#7b2a8f,#c04fb0);margin-bottom:22px">
+        <div class="fb-logo" style="font-size:34px">📑</div>
+        <div class="fb-body">
+          <h3>Contratos de Exclusiva / No Exclusiva y HC100</h3>
+          <p>Nuestros contratos son contratos inscritos ante PROFECO, los conceptos generales no son modificables; personalizamos vigencia, valor de la propiedad y datos de los propietarios. Es un contrato de adhesión, por lo que no es modificable y sólo tiene valor con las firmas del apoderado legal de Habi.</p>
         </div>
-        <div id="tab-con-hc100" class="tab-contrato-panel activo" data-drive-id="1RgCDNRNEwtOQ8fxCpELvc0WTzQmdKzUR">
-          <div class="tab-contrato-frame"></div>
-        </div>
-        <div id="tab-sin-hc100" class="tab-contrato-panel" data-drive-id="1fGJ2YMLvedVZU6bgz-9OduAZUq-QG9cI">
-          <div class="tab-contrato-frame"></div>
-        </div>
+        <details class="vid-det" id="contrato-con-hc100">
+          <summary><span class="vid-btn">▶ Ver contrato con HC100</span></summary>
+          <div class="vid-frame doc" style="margin-top:12px"><iframe data-src="https://drive.google.com/file/d/1RgCDNRNEwtOQ8fxCpELvc0WTzQmdKzUR/preview" allow="autoplay" allowfullscreen></iframe></div>
+        </details>
+        <details class="vid-det" id="contrato-sin-hc100">
+          <summary><span class="vid-btn">▶ Ver contrato sin HC100</span></summary>
+          <div class="vid-frame doc" style="margin-top:12px"><iframe data-src="https://drive.google.com/file/d/1fGJ2YMLvedVZU6bgz-9OduAZUq-QG9cI/preview" allow="autoplay" allowfullscreen></iframe></div>
+        </details>
       </div>
     </section>
-    <script>
-      (function(){
-        function cargarPanel(panel){
-          if(panel.dataset.cargado) return;
-          var id = panel.getAttribute('data-drive-id');
-          var frame = panel.querySelector('.tab-contrato-frame');
-          frame.innerHTML = '<iframe src="https://drive.google.com/file/d/'+id+'/preview" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="autoplay" allowfullscreen></iframe>';
-          panel.dataset.cargado = "1";
-        }
-        var btns = document.querySelectorAll('.tab-contrato-btn');
-        btns.forEach(function(btn){
-          btn.addEventListener('click', function(){
-            btns.forEach(function(b){ b.classList.remove('activo'); });
-            document.querySelectorAll('.tab-contrato-panel').forEach(function(p){ p.classList.remove('activo'); });
-            btn.classList.add('activo');
-            var panel = document.getElementById('tab-'+btn.dataset.tab);
-            panel.classList.add('activo');
-            cargarPanel(panel);
-          });
-        });
-        var primero = document.querySelector('.tab-contrato-panel.activo');
-        if(primero) cargarPanel(primero);
-      })();
-    </script>
 
     <div class="note">A continuación encontrarás los materiales descargables. Haz clic en el archivo que necesites para que se descargue automáticamente. Luego, súbelo a tu Google Drive corporativo para visualizarlo y editarlo.</div>
 
