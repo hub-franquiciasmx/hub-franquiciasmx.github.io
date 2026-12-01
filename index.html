@@ -158,6 +158,16 @@
   .folder.perf .count{color:#fff;background:rgba(255,255,255,.22)}
   .folder.perf .arrow{color:rgba(255,255,255,.9)}
   .folder.perf .dot{width:15px;height:15px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.28)}
+  .folder.capac{color:#fff;background:linear-gradient(135deg,#0a5c55 0%,#12a594 55%,#4fd6bf 100%);border:3px solid #a5ece0;box-shadow:0 14px 38px rgba(18,165,148,.35)}
+  .folder.capac>summary{padding:26px 24px}
+  .folder.capac>summary:hover{background:rgba(255,255,255,.08)}
+  .folder.capac .fname{font-size:24px;color:#fff}
+  .folder.capac .desc{color:#fff}
+  .folder.capac .count{color:#fff;background:rgba(255,255,255,.22)}
+  .folder.capac .arrow{color:rgba(255,255,255,.9)}
+  .folder.capac .dot{width:15px;height:15px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.28)}
+  .folder.capac .sub-folder{border-left-color:rgba(255,255,255,.65)}
+  .folder.capac .sub-folder>.sf-name{color:#fff}
   .folder.featured{color:#fff;background:linear-gradient(135deg,#4b1a8b 0%,#7f2df6 100%);
     border:none;box-shadow:0 0 0 3px var(--lavender-light),0 20px 52px rgba(104,37,205,.34)}
   .folder.featured>summary{padding:26px 24px}
@@ -620,7 +630,7 @@ const DATA=[
    {t:"#Training virtual: Performance marketing — Andrés Ponte (grabación)",k:"video",u:"https://drive.google.com/file/d/1BqWVyRXGeLm5nHMGB2Ed9ndHgzhG6mho/view",s:"1.13 GB"},
    {t:"Performance — Brokers, Leo Herrera 2026",k:"pdf",u:"https://drive.google.com/file/d/1g10gHJPtTUE0MgLrM0Q1sFRGcwMuy4xS/view"},
  ]},
- {n:"Material general / Presentaciones de capacitación", id:"capacitaciones", d:"Material transversal del proyecto, trainings y materiales formativos, organizados por tema.", files:[
+ {n:"Material general / Presentaciones de capacitación", id:"capacitaciones", cls:"capac", d:"Material transversal del proyecto, trainings y materiales formativos, organizados por tema.", files:[
    {t:"Alineación Operativa",k:"pdf",u:"https://drive.google.com/file/d/1FU9Nm26mwK_t91_t1PKQzQrEh7Xha-UD/view"},
  ], sub:[
    {n:"Exentar ISR", files:[
