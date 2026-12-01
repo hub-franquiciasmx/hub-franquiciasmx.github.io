@@ -367,6 +367,13 @@
     background:rgba(255,255,255,.16);padding:6px 13px;border-radius:999px}
   @media(max-width:760px){h1{font-size:30px}.hero-logo{max-height:150px}.gallery img{width:150px;height:104px}}
 </style>
+<!-- Google Analytics 4 · Hub Franquicias -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ND6LSHQ4VW"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-ND6LSHQ4VW',{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
 </head>
 <body>
   <canvas id="xmas-snow" aria-hidden="true"></canvas>
@@ -933,6 +940,38 @@ document.addEventListener("click",e=>{
   document.querySelectorAll('.qnav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var el=document.querySelector(a.getAttribute('href'));if(!el)return;var qh=document.getElementById('qnav').offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-qh-12,behavior:'smooth'});});});
   var c=document.getElementById('xmas-snow'),b=document.getElementById('snowT'),on=true;
   b.addEventListener('click',function(){on=!on;c.style.display=on?'':'none';b.style.opacity=on?1:.6;});
+})();
+</script>
+<script>
+/* Eventos de analítica (GA4): qué botones y recursos usan los asesores */
+(function(){
+  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);}
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var pv=t.closest('.prev-btn,.pv-open');
+    if(pv){ev('vista_previa',{archivo:pv.dataset.title||''});return;}
+    var tile=t.closest('.tool-tile');
+    if(tile){ev('abrir_herramienta',{herramienta:txt(tile.querySelector('.tt-t'))});return;}
+    var cta=t.closest('.fb-cta');
+    if(cta){var b=cta.closest('.franky-banner');ev('abrir_herramienta',{herramienta:txt(b&&b.querySelector('h3'))||txt(cta)});return;}
+    var a=t.closest('a');
+    if(a&&/calendar\.app\.google/.test(a.href||'')){var it=a.closest('.team-item');ev('agendar_videollamada',{persona:txt(it&&it.querySelector('.team-name'))});return;}
+    if(a&&a.closest('.card-wrap')){ev('descarga_archivo',{archivo:txt(a.querySelector('.ttl'))});return;}
+    var q=t.closest('.qnav a');
+    if(q){ev('acceso_rapido',{destino:txt(q)});return;}
+    var fi=t.closest('.finder-item');
+    if(fi){ev('buscador_resultado',{resultado:txt(fi.querySelector('.fi-t'))});return;}
+    var w=t.closest('a[href^="https://wa.me"],a[href^="mailto:"]');
+    if(w){ev('contacto_equipo',{tipo:w.href.indexOf('mailto')===0?'correo':'whatsapp'});}
+  },true);
+  document.addEventListener('toggle',function(e){
+    var d=e.target;if(!d||d.tagName!=='DETAILS'||!d.open)return;
+    var s=d.querySelector('summary');
+    ev('abrir_desplegable',{nombre:txt(s&&(s.querySelector('.team-name,.fname,.vid-btn')||s))});
+  },true);
+  var tm,fin=document.getElementById('finder-input');
+  if(fin)fin.addEventListener('input',function(){clearTimeout(tm);var v=fin.value.trim();if(v.length<3)return;tm=setTimeout(function(){ev('buscar',{termino:v.toLowerCase().slice(0,60)});},1500);});
 })();
 </script>
 </body>
