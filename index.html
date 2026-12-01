@@ -126,6 +126,8 @@
     border-radius:16px;padding:14px 16px;transition:.16s;color:var(--text)}
   .ico.has-thumb{width:96px;height:56px;border-radius:8px;overflow:hidden;background:#e7e0f7}
   .ico.has-thumb .thumb{width:100%;height:100%;object-fit:cover;display:block}
+  .pv-open{background:#fff;color:var(--purple-dark);border:2px solid #fff;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s,background .15s}
+  .pv-open:hover{transform:translateY(-2px);background:#ffe45c;border-color:#ffe45c}
   .card-wrap{position:relative;display:flex}
   .card-wrap>.card{flex:1;padding-bottom:50px}
   .prev-btn{position:absolute;right:12px;bottom:12px;background:var(--purple);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(104,37,205,.4)}
@@ -461,10 +463,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         <p>Si captaste una propiedad y quieres saber cómo se calcula la comisión, entra a la calculadora. Recuerda que cada propiedad captada debe estar acompañada de su expediente, que incluye INE, CURP, CSF, Escrituras y Registro Público de la propiedad.</p>
       </div>
       <a class="fb-cta" href="https://hub-franquiciasmx.github.io/calculadora-comisiones/" target="_blank" rel="noopener">Abrir calculadora ↗</a>
-      <details class="vid-det" id="docs-captacion">
-        <summary><span class="vid-btn">▶ Ver documentos para captación</span></summary>
-        <div class="vid-frame doc" style="margin-top:12px"><iframe data-src="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" allow="autoplay" allowfullscreen></iframe></div>
-      </details>
+      <div style="flex:0 0 100%;margin-top:8px"><button type="button" class="pv-open" data-prev="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" data-dl="https://drive.google.com/uc?export=download&id=1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh" data-title="Documentos para captación">👁 Vista previa de documentos para captación</button></div>
     </div>
 
     <div class="franky-banner" style="background:linear-gradient(135deg,#b5590c,#f0902f)">
@@ -682,7 +681,7 @@ function card(f){
   const m=document.getElementById("pvModal"),fr=document.getElementById("pvFrame");
   function close(){m.classList.remove("on");fr.src="about:blank";}
   document.addEventListener("click",e=>{
-    const b=e.target.closest(".prev-btn");
+    const b=e.target.closest(".prev-btn,.pv-open");
     if(b){document.getElementById("pvTitle").textContent=b.dataset.title;document.getElementById("pvDl").href=b.dataset.dl;fr.src=b.dataset.prev;m.classList.add("on");return;}
     if(e.target===m||e.target.id==="pvClose")close();
   });
