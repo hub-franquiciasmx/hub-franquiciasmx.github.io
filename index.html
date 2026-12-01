@@ -604,9 +604,6 @@ function downloadUrl(u){
 }
 
 const DATA=[
- {n:"Material general", id:"general", d:"Material transversal del proyecto.", files:[
-   {t:"Alineación Operativa",k:"pdf",u:"https://drive.google.com/file/d/1FU9Nm26mwK_t91_t1PKQzQrEh7Xha-UD/view"},
- ]},
  {n:"Formatos de identidad Tuhabi", id:"identidad", feat:true, d:"Plantillas de lonas, posters, firma electrónica y presentación a propietarios. La base visual que todos deben usar.", files:[
    {t:"Plantillas para Lonas franquicias",k:"presentation",u:"https://docs.google.com/presentation/d/1Dl3-qRPebiKFMtuidI1W7vDjhQ2druCoHanMdlTRDqM/edit"},
    {t:"Plantillas Lonas verticales",k:"presentation",u:"https://docs.google.com/presentation/d/1xJ4tzvD1_p4sL6ud3KDm8Q0RvDfVzXw7G354jgV-DoM/edit"},
@@ -619,7 +616,8 @@ const DATA=[
    {t:"#Training virtual: Performance marketing — Andrés Ponte (grabación)",k:"video",u:"https://drive.google.com/file/d/1BqWVyRXGeLm5nHMGB2Ed9ndHgzhG6mho/view",s:"1.13 GB"},
    {t:"Performance — Brokers, Leo Herrera 2026",k:"pdf",u:"https://drive.google.com/file/d/1g10gHJPtTUE0MgLrM0Q1sFRGcwMuy4xS/view"},
  ]},
- {n:"Presentaciones de capacitaciones", id:"capacitaciones", d:"Trainings y materiales formativos, organizados por tema.", files:[
+ {n:"Material general / Presentaciones de capacitación", id:"capacitaciones", d:"Material transversal del proyecto, trainings y materiales formativos, organizados por tema.", files:[
+   {t:"Alineación Operativa",k:"pdf",u:"https://drive.google.com/file/d/1FU9Nm26mwK_t91_t1PKQzQrEh7Xha-UD/view"},
  ], sub:[
    {n:"Exentar ISR", files:[
      {t:"¿Cómo exentar ISR?",k:"pdf",u:"https://drive.google.com/file/d/1I3wkFRpqK06Y1-0Kt--mDSuV-qjFIuX-/view"},
@@ -745,7 +743,7 @@ const FINDER_INDEX=[
   {t:"Reserva de salas y lugar de trabajo App",s:"Agenda horas de oficina, lugar de trabajo o sala para clientes (CDMX)",ico:"🗓️",tag:"App",kw:["reserva","reservas","reserva de salas","salas","sala","sala de juntas","sala de reunion","oficina","horas de oficina","lugar de trabajo","agendar sala","agendar","cdmx","gdl","qro","coworking","escritorio","tutorial reserva"],action:()=>scrollToId("reserva-salas")},
   {t:"Formatos de identidad Tuhabi",s:"Lonas, posters, firma electrónica, presentación a propietarios",ico:"⭐",tag:"Sección",kw:["brand","lonas","identidad","logotipo","poster","firma electronica","presentacion a propietarios"],action:()=>openFolder("identidad")},
   {t:"Performance Marketing en Meta/Facebook",s:"Grabación del training y presentación de Leo Herrera",ico:"📣",tag:"Sección",kw:["performance","marketing","meta","facebook","instagram","ads","anuncios","campañas","business manager","leo herrera","andres ponte","publicidad"],action:()=>openFolder("performance")},
-  {t:"Presentaciones de capacitaciones",s:"ISR, DISC, ADN Tuhabi, completitud de documentos…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi"],action:()=>openFolder("capacitaciones")},
+  {t:"Material general / Presentaciones de capacitación",s:"Alineación operativa, ISR, DISC, ADN Tuhabi, completitud de documentos…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi"],action:()=>openFolder("capacitaciones")},
   {t:"Cumplimiento",s:"Lineamientos, checklist de expediente y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lineamientos","lavado de dinero","checklist de expediente"],action:()=>scrollToId("cumplimiento-pld")},
   {t:"Módulo de captación",s:"Documentos para captación, en la tarjeta de la calculadora",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion"],action:()=>scrollToId("calculadora")},
   {t:"Consultores Franquicias",s:"Contacto de Marcos, Mauricio, David y Emy por WhatsApp o correo",ico:"🤝",tag:"Sección",kw:["consultor","consultores","contacto","whatsapp","correo","marcos martinez","mauricio henao","david sanchez","emy romero","accesos","soporte"],action:()=>scrollToId("consultores")},
