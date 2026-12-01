@@ -124,6 +124,8 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:11px}
   .card{display:flex;gap:13px;align-items:flex-start;background:var(--card);
     border-radius:16px;padding:14px 16px;transition:.16s;color:var(--text)}
+  .ico.has-thumb{width:96px;height:56px;border-radius:8px;overflow:hidden;background:#e7e0f7}
+  .ico.has-thumb .thumb{width:100%;height:100%;object-fit:cover;display:block}
   .card-wrap{position:relative;display:flex}
   .card-wrap>.card{flex:1;padding-bottom:50px}
   .prev-btn{position:absolute;right:12px;bottom:12px;background:var(--purple);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(104,37,205,.4)}
@@ -659,8 +661,10 @@ function card(f){
   const ico=ICON[f.k]||"📄", kind=KIND[f.k]||f.k;
   const size=f.s?`<span class="tag">${f.s}</span>`:"";
   const pv=previewUrl(f.u);
+  const tid=(f.u.match(/\/d\/([^/]+)/)||[])[1];
+  const thumb=(f.k==="presentation"&&tid)?`<img class="thumb" loading="lazy" referrerpolicy="no-referrer" alt="" src="https://drive.google.com/thumbnail?id=${tid}&sz=w400" onerror="this.parentNode.classList.remove('has-thumb');this.replaceWith(document.createTextNode('${ico}'))">`:"";
   return `<div class="card-wrap"><a class="card" href="${downloadUrl(f.u)}" target="_blank" rel="noopener" data-name="${f.t.toLowerCase()}">
-    <span class="ico">${ico}</span>
+    <span class="ico${thumb?" has-thumb":""}">${thumb||ico}</span>
     <span><span class="ttl">${f.t}</span><span class="tags"><span class="tag">${kind}</span>${size}</span></span>
   </a>${pv?`<button type="button" class="prev-btn" data-prev="${pv}" data-dl="${downloadUrl(f.u)}" data-title="${f.t.replace(/"/g,"&quot;")}">👁 Vista previa</button>`:""}</div>`;
 }
