@@ -183,6 +183,18 @@
   .fk-close:hover{background:rgba(255,255,255,.35)}
   .fk-frame{flex:1;width:100%;border:0}
   .fk-note{font-size:12px;color:var(--muted);text-align:center;padding:9px 12px;background:var(--chip)}
+  /* Equipo de franquicias (desplegables) */
+  .team{margin:6px 0 22px}
+  .team-item{background:rgba(255,255,255,.1);border-radius:16px;margin:0 0 10px;overflow:hidden}
+  .team-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 20px;color:#fff;position:relative;padding-right:46px}
+  .team-item summary::-webkit-details-marker{display:none}
+  .team-item summary::after{content:"▾";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:18px;transition:transform .2s}
+  .team-item[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+  .team-item summary:hover{background:rgba(255,255,255,.08)}
+  .team-name{font-weight:700;font-size:16px}
+  .team-role{font-size:13.5px;opacity:.85}
+  .team-item .team-card{margin:0 14px 14px}
+  @media(min-width:680px){.team-item .team-card{flex-direction:row!important;align-items:flex-start!important}.team-item .team-card>img,.team-item .team-card>div:first-child{width:240px!important;flex:none}.team-item .team-card>div:last-child{flex:1}}
   /* Banner de Franky */
   .franky-banner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:#fff;
     background:linear-gradient(135deg,#5a1fb0,#7f2df6);border-radius:22px;padding:20px 24px;
@@ -277,6 +289,72 @@
         placeholder="🔎  Busca un tema: comisiones, PLD, Pulppo, checklist, captación, lonas, DISC…">
       <div class="finder-results" id="finder-results"></div>
     </div>
+
+    <section class="ruta team" id="consultores">
+      <h2 class="ruta-title">🤝 Tu equipo de franquicias</h2>
+      <p class="ruta-sub">Contacta o agenda una sesión con tu consultor asignado o con el equipo de soporte en caso de que requieras apoyo.</p>
+      <details class="team-item" id="equipo-marcos">
+        <summary><span class="team-name">Marcos Martínez</span><span class="team-role">Coordinador University Franquicias MX</span></summary>
+        <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
+          <img src="assets/consultor-marcos-foto.jpg" alt="Marcos Martínez" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 15%">
+          <div>
+            <span class="ttl" style="font-size:17px;font-weight:700">Marcos Martínez</span><br>
+            <span class="ttl" style="font-weight:500;color:var(--muted)">Coordinador University Franquicias MX</span>
+            <p class="desc" style="padding:6px 0">Historiador contemporáneo apasionado por la enseñanza. Más de 10 años diseñando y ejecutando planes de capacitación corporativa. Te acompaña durante tus primeros 3 meses de onboarding.</p>
+            <div class="tags">
+              <span class="tag">📱 WA 55 4126 4100</span>
+              <span class="tag">✉️ marcosmartinez@tuhabi.mx</span>
+            </div>
+            <a href="https://calendar.app.google/YENeNyymiYVgVPh37" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;text-decoration:none">📅 Agenda una videollamada</a>
+          </div>
+        </div>
+      </details>
+      <details class="team-item">
+        <summary><span class="team-name">Mauricio Henao</span><span class="team-role">Consultor en Franquicias MX</span></summary>
+        <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
+          <img src="assets/consultor-mauricio-foto.jpg" alt="Mauricio Henao" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 15%">
+          <div>
+            <span class="ttl" style="font-size:17px;font-weight:700">Mauricio Henao</span><br>
+            <span class="ttl" style="font-weight:500;color:var(--muted)">Consultor en Franquicias MX</span>
+            <p class="desc" style="padding:6px 0">Tecnólogo en gestión contable y financiera y en gestión de negocios fiduciarios, con más de 20 años de experiencia en el sector inmobiliario. Apasionado por la venta consultiva, aporta su conocimiento y herramientas para que los aliados cumplan sus sueños.</p>
+            <div class="tags">
+              <span class="tag">📱 WA 55 6222 2266</span>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="team-item">
+        <summary><span class="team-name">David Sánchez Mendizabal</span><span class="team-role">Consultor en Franquicias MX</span></summary>
+        <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div style="border-radius:14px;overflow:hidden;line-height:0"><img src="assets/consultor-david-foto.jpg" alt="David Sánchez Mendizabal" style="width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;transform:scale(1.14);transform-origin:50% 30%"></div>
+          <div>
+            <span class="ttl" style="font-size:17px;font-weight:700">David Sánchez Mendizabal</span><br>
+            <span class="ttl" style="font-weight:500;color:var(--muted)">Consultor en Franquicias MX</span>
+            <p class="desc" style="padding:6px 0">Especialista en captación, negociación y comercialización de inventario, con 10 años de experiencia en vivienda nueva, mercado abierto y proptechs. Fue Coordinador Buyers en Tuhabi (Querétaro y Guanajuato).</p>
+            <div class="tags">
+              <span class="tag">📱 WA 56 1150 3977</span>
+              <span class="tag">✉️ davidmendizabal@tuhabi.mx</span>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="team-item">
+        <summary><span class="team-name">Emy Romero</span><span class="team-role">Soporte y Control de Accesos para Franquicias</span></summary>
+        <div class="card team-card" style="flex-direction:column;align-items:stretch;gap:10px">
+          <img src="assets/consultora-emy-foto.jpg" alt="Emy Romero" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 20%">
+          <div>
+            <span class="ttl" style="font-size:17px;font-weight:700">Emy Romero</span><br>
+            <span class="ttl" style="font-weight:500;color:var(--muted)">Soporte y Control de Accesos para Franquicias</span>
+            <p class="desc" style="padding:6px 0">Acompaña a los franquiciatarios resolviendo dudas y fallas técnicas en Pulppo. Gestiona los accesos a la plataforma Pulppo, las cuentas de Google (para franquiciatarios y asesores) y el portal de brokers Tuhabi.</p>
+            <div class="tags">
+              <span class="tag">📱 WA 56 6257 7435</span>
+              <span class="tag">✉️ emyromero@tuhabi.mx</span>
+            </div>
+            <a href="https://calendar.app.google/Mr8rMkheTtsSf8e87" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;text-decoration:none">📅 Agenda una videollamada</a>
+          </div>
+        </div>
+      </details>
+    </section>
 
     <div class="franky-banner">
       <div class="fb-logo"><img src="assets/franky-logo.png" alt="Franky"></div>
@@ -443,61 +521,6 @@
 
     <nav class="toc" id="toc" style="display:none"></nav>
     <div id="root"></div>
-    <section class="ruta" id="consultores">
-      <h2 class="ruta-title">🤝 Consultores Franquicias</h2>
-      <p class="ruta-sub">Tu equipo de acompañamiento durante el onboarding. Escríbeles directo por WhatsApp o correo.</p>
-      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
-        <div class="card" style="flex-direction:column;align-items:stretch;gap:10px">
-          <img src="assets/consultor-marcos-foto.jpg" alt="Marcos Martínez" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 15%">
-          <div>
-            <span class="ttl" style="font-size:17px;font-weight:700">Marcos Martínez</span><br>
-            <span class="ttl" style="font-weight:500;color:var(--muted)">Coordinador University Franquicias MX</span>
-            <p class="desc" style="padding:6px 0">Historiador contemporáneo apasionado por la enseñanza. Más de 10 años diseñando y ejecutando planes de capacitación corporativa. Te acompaña durante tus primeros 3 meses de onboarding.</p>
-            <div class="tags">
-              <span class="tag">📱 WA 55 4126 4100</span>
-              <span class="tag">✉️ marcosmartinez@tuhabi.mx</span>
-            </div>
-            <a href="https://calendar.app.google/YENeNyymiYVgVPh37" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;text-decoration:none">📅 Agenda una videollamada</a>
-          </div>
-        </div>
-        <div class="card" style="flex-direction:column;align-items:stretch;gap:10px">
-          <img src="assets/consultor-mauricio-foto.jpg" alt="Mauricio Henao" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 15%">
-          <div>
-            <span class="ttl" style="font-size:17px;font-weight:700">Mauricio Henao</span><br>
-            <span class="ttl" style="font-weight:500;color:var(--muted)">Consultor en Franquicias MX</span>
-            <p class="desc" style="padding:6px 0">Tecnólogo en gestión contable y financiera y en gestión de negocios fiduciarios, con más de 20 años de experiencia en el sector inmobiliario. Apasionado por la venta consultiva, aporta su conocimiento y herramientas para que los aliados cumplan sus sueños.</p>
-            <div class="tags">
-              <span class="tag">📱 WA 55 6222 2266</span>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="flex-direction:column;align-items:stretch;gap:10px">
-          <div style="border-radius:14px;overflow:hidden;line-height:0"><img src="assets/consultor-david-foto.jpg" alt="David Sánchez Mendizabal" style="width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;transform:scale(1.14);transform-origin:50% 30%"></div>
-          <div>
-            <span class="ttl" style="font-size:17px;font-weight:700">David Sánchez Mendizabal</span><br>
-            <span class="ttl" style="font-weight:500;color:var(--muted)">Consultor en Franquicias MX</span>
-            <p class="desc" style="padding:6px 0">Especialista en captación, negociación y comercialización de inventario, con 10 años de experiencia en vivienda nueva, mercado abierto y proptechs. Fue Coordinador Buyers en Tuhabi (Querétaro y Guanajuato).</p>
-            <div class="tags">
-              <span class="tag">📱 WA 56 1150 3977</span>
-              <span class="tag">✉️ davidmendizabal@tuhabi.mx</span>
-            </div>
-          </div>
-        </div>
-        <div class="card" style="flex-direction:column;align-items:stretch;gap:10px">
-          <img src="assets/consultora-emy-foto.jpg" alt="Emy Romero" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:center 20%">
-          <div>
-            <span class="ttl" style="font-size:17px;font-weight:700">Emy Romero</span><br>
-            <span class="ttl" style="font-weight:500;color:var(--muted)">Soporte y Control de Accesos para Franquicias</span>
-            <p class="desc" style="padding:6px 0">Acompaña a los franquiciatarios resolviendo dudas y fallas técnicas en Pulppo. Gestiona los accesos a la plataforma Pulppo, las cuentas de Google (para franquiciatarios y asesores) y el portal de brokers Tuhabi.</p>
-            <div class="tags">
-              <span class="tag">📱 WA 56 6257 7435</span>
-              <span class="tag">✉️ emyromero@tuhabi.mx</span>
-            </div>
-            <a href="https://calendar.app.google/Mr8rMkheTtsSf8e87" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;text-decoration:none">📅 Agenda una videollamada</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <footer>
       Creado por <span class="pill">Marcos Erick Martínez Ramírez · Coord. University Franquicias</span><br>
