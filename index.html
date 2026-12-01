@@ -445,13 +445,18 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
       <a class="fb-cta" href="https://broker.pulppo.com/login" target="_blank" rel="noopener">Abrir Pulppo ↗</a>
     </div>
 
-    <div class="franky-banner" style="background:linear-gradient(135deg,#1f8a5c,#34c98a)">
+    <div class="franky-banner" id="calculadora" style="background:linear-gradient(135deg,#1f8a5c,#34c98a)">
       <div class="fb-logo"><img src="assets/calculadora-comisiones.png" alt="Calculadora de comisiones Tuhabi" style="object-fit:cover;object-position:top"></div>
       <div class="fb-body">
         <h3>Calculadora de comisiones 🧮</h3>
         <p>Calcula al instante la comisión de tu operación según el valor de la propiedad, el tipo de crédito y el porcentaje pactado, antes de presentarle la oferta a tu cliente.</p>
+        <p>Si captaste una propiedad y quieres saber cómo se calcula la comisión, entra a la calculadora. Recuerda que cada propiedad captada debe estar acompañada de su expediente, que incluye INE, CURP, CSF, Escrituras y Registro Público de la propiedad.</p>
       </div>
       <a class="fb-cta" href="https://hub-franquiciasmx.github.io/calculadora-comisiones/" target="_blank" rel="noopener">Abrir calculadora ↗</a>
+      <details class="vid-det" id="docs-captacion">
+        <summary><span class="vid-btn">▶ Ver documentos para captación</span></summary>
+        <div class="vid-frame doc" style="margin-top:12px"><iframe data-src="https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/preview" allow="autoplay" allowfullscreen></iframe></div>
+      </details>
     </div>
 
     <div class="franky-banner" style="background:linear-gradient(135deg,#b5590c,#f0902f)">
@@ -642,7 +647,7 @@ const DATA=[
    {t:"Check list de carpeta UIF",k:"pdf",u:"https://drive.google.com/file/d/1-TYgl6p8HF2e0vhboFsspuoVdc-0ObC2/view"},
    {t:"¿Qué es el PLD? (Prevención de Lavado de Dinero)",k:"pdf",u:"https://drive.google.com/file/d/1Gefu0wx58s9GYtGCdypNyhoESc9DkO3K/view"},
  ]},
- {n:"Módulo de captación", id:"captacion", d:"Documentación del proceso de captación.", files:[
+ {n:"Módulo de captación", id:"captacion", inline:true, d:"Documentación del proceso de captación.", files:[
    {t:"Documentos para captación",k:"pdf",u:"https://drive.google.com/file/d/1Vgm5e7KUtXgisnDKgCmuGXy0_LPBX2qh/view"},
  ]},
 ];
@@ -735,7 +740,7 @@ const FINDER_INDEX=[
   {t:"Performance Marketing en Meta/Facebook",s:"Grabación del training y presentación de Leo Herrera",ico:"📣",tag:"Sección",kw:["performance","marketing","meta","facebook","instagram","ads","anuncios","campañas","business manager","leo herrera","andres ponte","publicidad"],action:()=>openFolder("performance")},
   {t:"Presentaciones de capacitaciones",s:"ISR, DISC, ADN Tuhabi, completitud de documentos…",ico:"🎓",tag:"Sección",kw:["capacitacion","training","isr","disc","captacion","buen comercial","adn tuhabi"],action:()=>openFolder("capacitaciones")},
   {t:"Cumplimiento",s:"Lineamientos, checklist de expediente y PLD",ico:"🛡️",tag:"Sección",kw:["cumplimiento","pld","lineamientos","lavado de dinero","checklist de expediente"],action:()=>scrollToId("cumplimiento-pld")},
-  {t:"Módulo de captación",s:"Documentación del proceso de captación",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion"],action:()=>openFolder("captacion")},
+  {t:"Módulo de captación",s:"Documentos para captación, en la tarjeta de la calculadora",ico:"📥",tag:"Sección",kw:["captacion","modulo de captacion","documentos para captacion"],action:()=>scrollToId("calculadora")},
   {t:"Consultores Franquicias",s:"Contacto de Marcos, Mauricio, David y Emy por WhatsApp o correo",ico:"🤝",tag:"Sección",kw:["consultor","consultores","contacto","whatsapp","correo","marcos martinez","mauricio henao","david sanchez","emy romero","accesos","soporte"],action:()=>scrollToId("consultores")},
 ];
 
