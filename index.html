@@ -124,6 +124,17 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:11px}
   .card{display:flex;gap:13px;align-items:flex-start;background:var(--card);
     border-radius:16px;padding:14px 16px;transition:.16s;color:var(--text)}
+  .card-wrap{position:relative;display:flex}
+  .card-wrap>.card{flex:1;padding-bottom:50px}
+  .prev-btn{position:absolute;right:12px;bottom:12px;background:var(--purple);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(104,37,205,.4)}
+  .prev-btn:hover{background:var(--purple-dark)}
+  .pv-modal{position:fixed;inset:0;z-index:100;background:rgba(10,5,25,.8);display:none;align-items:center;justify-content:center;padding:16px}
+  .pv-modal.on{display:flex}
+  .pv-box{background:#1d1330;border-radius:18px;width:min(1100px,100%);height:min(86vh,760px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .pv-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff}
+  .pv-bar b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pv-bar a,.pv-bar button{background:#fff;color:var(--purple-dark);border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .pv-box iframe{flex:1;border:0;background:#fff;width:100%}
   .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.20)}
   .ico{font-size:21px;line-height:1.1;flex:none;width:40px;height:40px;border-radius:12px;
     background:var(--chip);display:flex;align-items:center;justify-content:center}
@@ -528,6 +539,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     <span class="franky-txt">¿Dudas? Pregúntale a Franky</span>
   </button>
 
+<div class="pv-modal" id="pvModal"><div class="pv-box"><div class="pv-bar"><b id="pvTitle"></b><a id="pvDl" href="#" target="_blank" rel="noopener">Descargar ↓</a><button type="button" id="pvClose">✕ Cerrar</button></div><iframe id="pvFrame" allow="autoplay" allowfullscreen></iframe></div></div>
 <script>
 const ICON={presentation:"📊",document:"📄",pdf:"📕",spreadsheet:"📈",image:"🖼️",video:"🎬",shortcut:"🔗"};
 const KIND ={presentation:"Slides",document:"Doc",pdf:"PDF",spreadsheet:"Sheet",image:"Imagen",video:"Video",shortcut:"Acceso directo"};
@@ -602,14 +614,32 @@ const DATA=[
  ]},
 ];
 
+function previewUrl(u){
+  const m=u.match(/\/d\/([^/]+)/); if(!m) return "";
+  if(u.includes("docs.google.com/presentation")) return `https://docs.google.com/presentation/d/${m[1]}/preview`;
+  if(u.includes("docs.google.com/document")) return `https://docs.google.com/document/d/${m[1]}/preview`;
+  if(u.includes("docs.google.com/spreadsheets")) return `https://docs.google.com/spreadsheets/d/${m[1]}/preview`;
+  return `https://drive.google.com/file/d/${m[1]}/preview`;
+}
 function card(f){
   const ico=ICON[f.k]||"📄", kind=KIND[f.k]||f.k;
   const size=f.s?`<span class="tag">${f.s}</span>`:"";
-  return `<a class="card" href="${downloadUrl(f.u)}" target="_blank" rel="noopener" data-name="${f.t.toLowerCase()}">
+  const pv=previewUrl(f.u);
+  return `<div class="card-wrap"><a class="card" href="${downloadUrl(f.u)}" target="_blank" rel="noopener" data-name="${f.t.toLowerCase()}">
     <span class="ico">${ico}</span>
     <span><span class="ttl">${f.t}</span><span class="tags"><span class="tag">${kind}</span>${size}</span></span>
-  </a>`;
+  </a>${pv?`<button type="button" class="prev-btn" data-prev="${pv}" data-dl="${downloadUrl(f.u)}" data-title="${f.t.replace(/"/g,"&quot;")}">👁 Vista previa</button>`:""}</div>`;
 }
+(function(){
+  const m=document.getElementById("pvModal"),fr=document.getElementById("pvFrame");
+  function close(){m.classList.remove("on");fr.src="about:blank";}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".prev-btn");
+    if(b){document.getElementById("pvTitle").textContent=b.dataset.title;document.getElementById("pvDl").href=b.dataset.dl;fr.src=b.dataset.prev;m.classList.add("on");return;}
+    if(e.target===m||e.target.id==="pvClose")close();
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+})();
 function countFiles(s){let n=(s.files||[]).length;(s.sub||[]).forEach(x=>n+=x.files.length);return n;}
 
 // Abrir Franky en ventana emergente real (el iframe no sirve: el login de Google entra en bucle)
